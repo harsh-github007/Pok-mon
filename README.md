@@ -33,7 +33,31 @@ npm run build
 npm start
 ```
 
+Run `pnpm typecheck` to check the interface without importing the catalogue. This command creates an empty price index only if the local index is missing. It preserves a populated index. Use `pnpm test` to check valuation with local examples.
+
 The catalogue is a build-time snapshot. Run the sync command and rebuild to refresh it. Card details fetch market quotes with a daily cache.
+
+## Check a collection
+
+1. Select **My collection**.
+2. Check the number of priced copies under **Price coverage and concentration**.
+3. Check the purchase cost of unpriced copies before you interpret the gain or loss.
+4. Select **Export CSV** to save the card IDs, set IDs, printings, costs and available quotes.
+
+The [valuation module](lib/valuation.ts) rounds unit prices to USD cents before it applies the quantity.
+A missing, negative or ambiguous quote has no value in the calculation. A verified zero price counts as a quote.
+Only priced copies contribute to both sides of the gain calculation.
+
+To measure concentration, combine purchases of the same language, card and printing.
+Divide each combined value by the priced total. The effective count equals one divided by the sum of the squared shares.
+For shares of 50%, 25% and 25%, the effective count is 2.67. This measures concentration of quoted value.
+It does not measure price volatility or liquidity.
+
+Run the offline valuation tests with Node.js 22.13 or later. No catalogue download or package installation is necessary.
+
+```sh
+npm test
+```
 
 ## Deploy on Vercel
 

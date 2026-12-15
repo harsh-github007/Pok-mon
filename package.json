@@ -2,9 +2,10 @@
   "name": "pokeledger", "version": "0.2.0", "private": true, "type": "module",
   "engines": {"node": ">=22.13.0"},
   "scripts": {
+    "test": "node --experimental-strip-types --test tests/valuation.test.mjs",
     "predev": "node scripts/prepare-data.mjs", "dev": "next dev --port 5173",
     "prebuild": "node scripts/prepare-data.mjs", "build": "next build --webpack",
-    "start": "next start --port 5173", "typecheck": "tsc --noEmit",
+    "start": "next start --port 5173", "typecheck": "node scripts/prepare-data.mjs --index-only && tsc --noEmit",
     "data:sync": "node scripts/sync-catalog.mjs && node scripts/sync-prices.mjs"
   },
   "dependencies": {"next": "16.3.4", "react": "19.2.6", "react-dom": "19.2.6", "lucide-react": "1.31.0", "recharts": "3.8.0"},
